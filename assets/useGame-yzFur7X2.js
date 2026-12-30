@@ -1,0 +1,1 @@
+import{a as r,a0 as t}from"./chunk-4ZMWKKQ3-CAma8F-5.js";import{G as a}from"./GamesContext-DQv8cU77.js";function m(){const[o]=r.useContext(a),{gameKey:e}=t();return r.useMemo(()=>{if(e!=null&&o[e]!=null)return o[e];throw new Error("Game not found")},[o,e])}export{m as u};

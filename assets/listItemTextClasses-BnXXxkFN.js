@@ -1,0 +1,1 @@
+import{k as e,i as s}from"./chunk-4ZMWKKQ3-CAma8F-5.js";function a(t){return s("MuiListItemText",t)}const l=e("MuiListItemText",["root","multiline","dense","inset","primary","secondary"]);export{a as g,l};
