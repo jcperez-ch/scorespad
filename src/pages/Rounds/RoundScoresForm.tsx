@@ -22,7 +22,6 @@ export default function RoundScoresForm() {
   const [, dispatch] = useContext(GamesContext);
   const handleClose = () => navigate(`/games/${gameKey}/rounds/${round}`);
   const requiresMultipleOfFive = gameType != null && multipleOfFiveTypes.has(gameType);
-  const step = requiresMultipleOfFive ? 5 : 1;
   const [scores, setScores] = useState<Record<string, string>>(
     teams.reduce<Record<string, string>>(
       (dictionary, team) => ({ ...dictionary, [team.key]: '' }),
@@ -92,6 +91,7 @@ export default function RoundScoresForm() {
                 key={team.key}
                 label={team.name}
                 onChange={(value: string) => {
+                  if (!/^-?\d*$/.test(value)) return;
                   setScores((prevScores) =>
                     prevScores[team.key] === value
                       ? prevScores
@@ -104,13 +104,11 @@ export default function RoundScoresForm() {
                 })}
                 slotProps={{
                   htmlInput: {
-                    pattern: '^-?\\d+$',
-                    min: -Infinity,
-                    max: Infinity,
-                    step,
+                    inputMode: 'numeric',
+                    pattern: '-?[0-9]*',
                   },
                 }}
-                type="number"
+                type="text"
                 value={scores[team.key] ?? ''}
               />
             );
